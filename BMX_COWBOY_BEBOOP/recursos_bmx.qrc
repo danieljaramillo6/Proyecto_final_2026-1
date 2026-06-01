@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/sprites_bmx">
+        <file>sprites/hangar.png</file>
+        <file>sprites/jugador.png</file>
+        <file>sprites/jugador_rampa.png</file>
+        <file>sprites/penalizacion.png</file>
+        <file>sprites/rampa_bmx.png</file>
+        <file>sprites/truco1.png</file>
+        <file>sprites/truco2.png</file>
+        <file>sprites/truco3.png</file>
+    </qresource>
+</RCC>

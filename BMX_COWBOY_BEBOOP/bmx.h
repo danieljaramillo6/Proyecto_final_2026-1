@@ -4,6 +4,7 @@
 #include <QWidget>
 #include <QTimer>
 #include <QPainter>
+#include <QPixmap>
 #include "jugadorbmx.h"
 #include "rampa_bmx.h"
 
@@ -38,6 +39,7 @@ private:
     QTimer*     timer;
     QTimer*     timer_seg;
     JugadorBMX  jug;
+    QPixmap     sp_hangar;
     bool  tecla_izq;
     bool  tecla_der;
     short n_rampas;

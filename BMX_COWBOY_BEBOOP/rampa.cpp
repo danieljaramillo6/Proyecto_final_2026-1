@@ -18,7 +18,9 @@ bool Rampa::arriba_rampa(float px,float py, float pancho,float palto){
 }
 
 void Rampa::actz(Corredor &corredor){
-    if (corredor.getZ()>corredor.getX()-x)return;
+    if (corredor.getZ()>corredor.getX()-x){
+        return;
+    }
     corredor.setZ(corredor.getX()-x);
     return;
 }

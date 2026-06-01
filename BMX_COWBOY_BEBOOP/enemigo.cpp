@@ -120,7 +120,7 @@ void Enemigo::actualizar(short colision, Obstaculo** obstaculos, int n_obs){
     EstadoVision vision = verAdelante(obstaculos, n_obs);
     estado_actual = visionAEstado(vision);
     accion_actual = elegirAccion();
-}
+
     bool usar_nitro = false;
     if(nitro > 0){
         int carril_actual = (int)y / 120;
@@ -144,7 +144,8 @@ void Enemigo::actualizar(short colision, Obstaculo** obstaculos, int n_obs){
     }
 
     acelerar(true, false);
-    mover(usar_nitro)}
+    mover(usar_nitro);
+
     if(colision != 0) f_colision = 10;
     if(f_colision > 0) f_colision--;
     else if(vel < 5.0) vel = 5.0;
@@ -152,35 +153,6 @@ void Enemigo::actualizar(short colision, Obstaculo** obstaculos, int n_obs){
     aprender(colision);
     caer();
 }
-
-/*void Enemigo::pintar(QPainter& painter){
-
-        if(!imprimible)return;
-        if(termino){
-            painter.drawPixmap(x-cam,y-z-120,160,160,sprite,0,0,128,128);
-            return;
-        }
-        if(caido){
-            painter.drawPixmap(x-cam,y-120,160,160,sprite_caido);
-            return;
-        }
-        if(f_nitro>0){
-            painter.drawPixmap(x-cam,y-z-120,160,160,sprite,0,128,128,128);
-            return;
-        }
-        if(acelerando){
-            if(n_sprite>3) n_sprite=0;
-            painter.drawPixmap(x-cam, y-z-120, 160, 160,sprite,128*n_sprite,0,128,128);
-            if(frame==8){
-                n_sprite++;
-                frame=0;
-            }
-            else frame++;
-        }
-        else painter.drawPixmap(x-cam, y-z-120, 160, 160,sprite,0,0,128,128);
-
-
-*/
 
 void Enemigo::setcam_x(float c){
     cam_x=c;
