@@ -15,6 +15,7 @@ public:
     Obstaculo(float x, float y, int ancho, int alto, bool vivo = true);
     bool estavivo();
     void matar();
+    void revivir();
     virtual void dibujar(QPainter& painter,float cam_x);
     virtual short colisiona(float x,float y,float z,int pancho,int palto);
     float getX();

@@ -120,37 +120,36 @@ void Enemigo::actualizar(short colision, Obstaculo** obstaculos, int n_obs){
     EstadoVision vision = verAdelante(obstaculos, n_obs);
     estado_actual = visionAEstado(vision);
     accion_actual = elegirAccion();
+
+bool usar_nitro = false;
+if(nitro > 0){
+    int carril_actual = (int)y / 120;
+    bool obst_mi_carril = vision.obstaculo_carril[carril_actual];
+    bool puedo_subir    = (y > 180) && !vision.obstaculo_carril[carril_actual - 1];
+    bool puedo_bajar    = (y < 540) && !vision.obstaculo_carril[carril_actual + 1];
+
+    if(obst_mi_carril && !puedo_subir && !puedo_bajar){
+        usar_nitro = true;
+    }
 }
-    bool usar_nitro = false;
-    if(nitro > 0){
-        int carril_actual = (int)y / 120;
-        bool obst_mi_carril = vision.obstaculo_carril[carril_actual];
-        bool puedo_subir    = (y > 180) && !vision.obstaculo_carril[carril_actual - 1];
-        bool puedo_bajar    = (y < 540) && !vision.obstaculo_carril[carril_actual + 1];
 
-        if(obst_mi_carril && !puedo_subir && !puedo_bajar){
-            usar_nitro = true;
-        }
+if(f_carril > 0){
+    f_carril--;
+} else {
+    switch(accion_actual){
+    case 0: cambiarcarril(false, false); break;
+    case 1: cambiarcarril(true,  false); f_carril = 30; break;
+    case 2: cambiarcarril(false, true);  f_carril = 30; break;
     }
+}
+acelerar(true, false);
+mover(usar_nitro);
+if(colision != 0) f_colision = 10;
+if(f_colision > 0) f_colision--;
+else if(vel < 5.0) vel = 5.0;
 
-    if(f_carril > 0){
-        f_carril--;
-    } else {
-        switch(accion_actual){
-        case 0: cambiarcarril(false, false); break;
-        case 1: cambiarcarril(true,  false); f_carril = 30; break;
-        case 2: cambiarcarril(false, true);  f_carril = 30; break;
-        }
-    }
-
-    acelerar(true, false);
-    mover(usar_nitro)}
-    if(colision != 0) f_colision = 10;
-    if(f_colision > 0) f_colision--;
-    else if(vel < 5.0) vel = 5.0;
-
-    aprender(colision);
-    caer();
+aprender(colision);
+caer();
 }
 
 /*void Enemigo::pintar(QPainter& painter){
@@ -182,6 +181,3 @@ void Enemigo::actualizar(short colision, Obstaculo** obstaculos, int n_obs){
 
 */
 
-void Enemigo::setcam_x(float c){
-    cam_x=c;
-}

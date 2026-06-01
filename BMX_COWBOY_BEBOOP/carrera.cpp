@@ -4,10 +4,31 @@
 #include <QKeyEvent>
 #include <QFile>
 
-Carrera::Carrera(QWidget *parent)
+Carrera::Carrera(short dificultad,QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::Carrera)
 {
+    musica = new QMediaPlayer(this);
+    musica_  = new QAudioOutput(this);
+    musica->setAudioOutput(musica_);
+    musica->setSource(QUrl("qrc:/audio/musica.mp3"));
+    musica->setLoops(QMediaPlayer::Infinite); // ← loop infinito
+    musica_->setVolume(0.5f);
+    musica->play();
+
+    crahs_so = new QMediaPlayer(this);
+    crash_ou  = new QAudioOutput(this);
+    crahs_so->setAudioOutput(crash_ou);
+    crahs_so->setSource(QUrl("qrc:/audio/crash.mp3"));
+    crash_ou->setVolume(1.0f);
+
+    nitro_so = new QMediaPlayer(this);
+    nitro_ou  = new QAudioOutput(this);
+    nitro_so->setAudioOutput(nitro_ou);
+    nitro_so->setSource(QUrl("qrc:/audio/nitro.mp3"));
+    nitro_ou->setVolume(1.0f);
+
+
     sprite_pista=QPixmap(":/sprites/pista.jpg");
     n_nitro=QPixmap(":/sprites/123xsheet.png");
     nitro_sprite=QPixmap(":/sprites/nitro.png");
@@ -27,13 +48,11 @@ Carrera::Carrera(QWidget *parent)
     connect(timer, &QTimer::timeout, this, &Carrera::onTimer);
     timer->start(16);
     jug=Corredor();
+    enemigo = Enemigo(30,420,dificultad);
     final=false;
-    qDebug() << "antes de enemigo";
-    enemigo = Enemigo(500, 300, 3);
-    qDebug() << "despues de enemigo";
     cargarMapa();
-    qDebug() << "despues de cargarMapa";
-
+    inicio=240;
+    actualizado=false;
 }
 
 void Carrera::onTimer(){
@@ -45,6 +64,11 @@ void Carrera::onTimer(){
         short resultado = obstaculos[i]->colisiona(jug.getX(), jug.getY(),jug.getZ(),10,15);
         if(resultado != 0){
             jug.intobj(resultado, obstaculos[i]->getX()+obstaculos[i]->getancho());
+            switch(resultado){
+            case 1:
+                if(jug.getZ()==0)crahs_so->play();
+                break;
+            }
         }
         else if(resultado==0)jug.setvelmax(10);
     }
@@ -56,6 +80,9 @@ void Carrera::onTimer(){
             break;
         }
     }
+    if(nitro && jug.getnitro()>0)nitro_so->play();
+
+
     short col_enemigo = 0;
     for(int i = 0; i < n_obstaculos; i++){
         short r = obstaculos[i]->colisiona(
@@ -89,13 +116,15 @@ void Carrera::onTimer(){
     if (!final){
         bool first = jug.getX() > enemigo.getX();
         jug.setPos(first);
-        qDebug()<<first;
+
     }
+    else if(!actualizado) actualizarfinal();
     enemigo.estavolando(enrampae);
     enemigo.caer();
     jug.estavolando(enrampa);
     jug.caer();
     jug.mover(nitro);
+
     update();
 }
 
@@ -147,6 +176,9 @@ void Carrera::paintEvent(QPaintEvent *event){
     else if(final && jug.getPos()==false){
         painter.drawPixmap(0,100,1200,400,lose);
     }
+    if (inicio>0)pintarcont(painter);
+    ui->jugpoints->setText("JUGADOR: " + QString::number(jug.getvictorias()));
+    ui->enemyp->setText("CPU: "+ QString::number(enemigo.getvictorias()));
 }
 
 void Carrera::agregarobs(short tipo,float x,float y){
@@ -223,4 +255,50 @@ void Carrera::cargarMapa(){
             x_meta=x;
         }
     }
+}
+
+void Carrera::reiniciar(){
+    for (int i=0;i<n_obstaculos;i++){
+        obstaculos[i]->revivir();
+    }
+    jug.setX(30);
+    jug.setY(300);
+    enemigo.setX(30);
+    enemigo.setY(420);
+    jug.bloquear(240);
+    enemigo.bloquear(240);
+    jug.setNitro(0);
+    enemigo.setNitro(0);
+    jug.setcam_x(0);
+    jug.reset();
+    enemigo.reset();
+    inicio=240;
+    return;
+}
+
+void Carrera::on_boton_reiniciar_clicked()
+{
+    final=false;
+    ui->boton_reiniciar->setGeometry(880,0,93,29);
+    actualizado=false;
+    reiniciar();
+}
+
+void Carrera::pintarcont(QPainter &painter){
+    if (inicio>180)painter.drawPixmap(500,300,160,120,n_nitro,108,0,36,59);
+    else if(inicio>120)painter.drawPixmap(500,300,160,120,n_nitro,72,0,36,59);
+    else painter.drawPixmap(500,300,160,120,n_nitro,0,0,36,59);
+    inicio--;
+    return;
+}
+
+void Carrera::actualizarfinal(){
+    if (final && jug.getPos()==true){
+        jug++;
+    }
+    else if(final && jug.getPos()==false){
+        enemigo++;
+    }
+    ui->boton_reiniciar->setGeometry(550,550,100,50);
+    actualizado=true;
 }

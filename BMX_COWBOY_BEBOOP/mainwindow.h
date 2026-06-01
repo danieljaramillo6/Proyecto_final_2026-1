@@ -21,6 +21,7 @@ private slots:
     void on_pushButton_clicked();
 
 private:
+    short dificultad;
     Ui::MainWindow *ui;
 };
 #endif // MAINWINDOW_H

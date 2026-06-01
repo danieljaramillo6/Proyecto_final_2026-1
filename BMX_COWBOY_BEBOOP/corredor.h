@@ -28,7 +28,7 @@ protected:
     QPixmap sprite_caido;
     bool termino;
     bool primero;
-
+    short victorias;
 public:
     Corredor();
     void cambiarcarril(bool up,bool dw);
@@ -52,6 +52,14 @@ public:
     int getHitboxAncho() const { return 80; }
     int getHitboxAlto()  const { return 80; }
     int getHitboxY()     const { return y - 60; }
+    void setX(float x);
+    void setY(float y);
+    void setcam_x(float c);
+    void setNitro(int n);
+    Corredor& operator++();
+    Corredor operator++(int);
+    void reset();
+    short getvictorias();
 };
 
 #endif // CORREDOR_H

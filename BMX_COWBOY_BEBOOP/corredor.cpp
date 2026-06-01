@@ -13,7 +13,7 @@ Corredor::Corredor() {
     z=0;
     volando=false;
     imprimible=true;
-    f_bloq=0;
+    f_bloq=240;
     f_nitro=0;
     act_nitro=false;
     caido=false;
@@ -27,6 +27,7 @@ Corredor::Corredor() {
     n_sprite=0;
     frame=0;
     termino=false;
+    victorias=0;
 }
 
 void Corredor::cambiarcarril(bool up, bool dw){
@@ -220,4 +221,42 @@ void Corredor::setPos(bool pos){
 
 bool Corredor::getPos()const{
     return primero;
+}
+
+void Corredor::setX(float x){
+    this->x=x;
+}
+
+void Corredor::setY(float y){
+    this->y=y;
+}
+
+
+void Corredor::setcam_x(float c){
+    cam_x=c;
+}
+
+void Corredor::setNitro(int n){
+    nitro=n;
+}
+
+Corredor& Corredor::operator++(){
+    victorias++;
+    return *this;
+}
+
+Corredor Corredor::operator++(int){
+    Corredor copia = *this;
+    victorias++;
+    return copia;
+}
+
+void Corredor::reset(){
+    termino=false;
+    caido=false;
+    imprimible=true;
+}
+
+short Corredor::getvictorias(){
+    return victorias;
 }

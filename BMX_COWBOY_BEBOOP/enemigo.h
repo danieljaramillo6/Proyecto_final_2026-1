@@ -30,7 +30,7 @@ public:
     void aprender(short colision);
     int getAncho() const { return 160; }
     int getAlto()  const { return 160; }
-    void setcam_x(float c);
+
 };
 
 #endif // ENEMIGO_H

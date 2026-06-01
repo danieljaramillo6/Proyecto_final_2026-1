@@ -14,5 +14,8 @@
         <file>sprites/linea_meta.png</file>
         <file>sprites/victory.png</file>
         <file>sprites/lose.png</file>
+        <file>audio/crash.mp3</file>
+        <file>audio/musica.mp3</file>
+        <file>audio/nitro.mp3</file>
     </qresource>
 </RCC>

@@ -12,6 +12,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Multimedia)
+
+
 set(PROJECT_SOURCES
         main.cpp
         mainwindow.cpp
@@ -24,7 +27,6 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         carrera.h carrera.cpp carrera.ui
-        pista.h pista.cpp
         corredor.h corredor.cpp
         obstaculo.h obstaculo.cpp
         barrera.h barrera.cpp
@@ -70,6 +72,7 @@ set_target_properties(BMX_COWBOY_BEBOOP PROPERTIES
     MACOSX_BUNDLE TRUE
     WIN32_EXECUTABLE TRUE
 )
+target_link_libraries(BMX_COWBOY_BEBOOP PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Multimedia)
 
 include(GNUInstallDirs)
 install(TARGETS BMX_COWBOY_BEBOOP
@@ -81,3 +84,5 @@ install(TARGETS BMX_COWBOY_BEBOOP
 if(QT_VERSION_MAJOR EQUAL 6)
     qt_finalize_executable(BMX_COWBOY_BEBOOP)
 endif()
+
+

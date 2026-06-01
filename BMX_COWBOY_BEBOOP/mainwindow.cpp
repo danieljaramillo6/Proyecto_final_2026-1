@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 #include "carrera.h"
+#include <QInputDialog>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -16,11 +17,19 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_pushButton_clicked()
 {
-    Carrera *c=new Carrera();
-    c->show();
+    QStringList opciones = {"Fácil", "Medio", "Difícil"};
+    bool ok;
+    QString seleccion = QInputDialog::getItem(this, "Dificultad","Selecciona dificultad:", opciones, 1, false, &ok);
+    if(!ok) return;
+    if(seleccion == "Fácil")dificultad=1;
+    else if(seleccion == "Medio")dificultad=2;
+    else dificultad=3;
+
+    Carrera* carrera = new Carrera(dificultad, nullptr); // ← nullptr en vez de this
+    carrera->show();
     this->hide();
-    connect(c,&Carrera::volver,this,[this,c](){
-        c->close();
+    connect(carrera, &Carrera::volver, this, [this, carrera](){
+        carrera->deleteLater();
         this->show();
     });
 }

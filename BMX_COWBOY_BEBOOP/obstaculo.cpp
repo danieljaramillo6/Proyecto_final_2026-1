@@ -35,3 +35,7 @@ int Obstaculo::getancho(){
 float Obstaculo::getY(){
     return y;
 }
+
+void Obstaculo::revivir(){
+    vivo = true;
+}
