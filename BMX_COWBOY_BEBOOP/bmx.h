@@ -4,6 +4,7 @@
 #include <QWidget>
 #include <QTimer>
 #include <QPainter>
+#include <QPixmap>
 #include "jugadorbmx.h"
 #include "rampa_bmx.h"
 
@@ -27,21 +28,22 @@ public:
     void dibujarPista(QPainter& painter);
     void dibujarHUD(QPainter& painter);
     void dibujarQTE(QPainter& painter);
-    void dibujarMeta(QPainter& painter);
     void dibujarFin(QPainter& painter);
 private slots:
     void on_pushButton_clicked();
     void onTimer();
     void onSegundo();
 private:
-    Rampa_bmx*  rampas[50];
-    QTimer*     timer;
-    QTimer*     timer_seg;
-    JugadorBMX  jug;
+    Rampa_bmx* rampas[50];
+    QTimer*    timer;
+    QTimer*    timer_seg;
+    JugadorBMX jug;
+    QPixmap    sp_hangar;
+    QPixmap    sp_final;
     bool  tecla_izq;
     bool  tecla_der;
     short n_rampas;
-    int   segundos;
+    int   tiempo;
     bool  juego_activo;
     Ui::BMX *ui;
 };

@@ -3,6 +3,7 @@
 #include "carrera.h"
 #include <QInputDialog>
 #include "bmx.h"
+#include <QApplication>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -44,4 +45,8 @@ void MainWindow::on_pushButton_2_clicked()
         b->close();
         this->show();
     });
+}
+void MainWindow::on_pushButton_3_clicked()
+{
+    QApplication::quit();
 }

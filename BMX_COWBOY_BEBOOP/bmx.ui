@@ -16,7 +16,7 @@
   <widget class="QPushButton" name="pushButton">
    <property name="geometry">
     <rect>
-     <x>0</x>
+     <x>310</x>
      <y>0</y>
      <width>90</width>
      <height>29</height>
