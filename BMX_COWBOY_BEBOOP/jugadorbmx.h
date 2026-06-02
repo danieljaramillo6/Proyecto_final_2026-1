@@ -13,6 +13,7 @@ private:
     bool    en_truco;
     bool    truco_completado;
     bool    truco_hecho;
+    bool    fallo;
     int     n_nitros;
     int     puntaje;
 
@@ -40,13 +41,16 @@ public:
     void secuencia();
     void cancelarTruco();
     void activarNitro();
+    void resetFallo();
 
-    int  getPuntaje()     const;
-    int  getNitros()      const;
-    int  getTrucoActivo() const;
-    int  getIndice()      const;
-    bool estaEnTruco()    const;
-    bool getTrucoHecho()  const;
+    int  getPuntaje()          const;
+    int  getNitros()           const;
+    int  getTrucoActivo()      const;
+    int  getIndice()           const;
+    bool estaEnTruco()         const;
+    bool getTrucoHecho()       const;
+    bool getTrucoCompletado()  const;
+    bool getFallo()            const;
 };
 
 #endif // JUGADORBMX_H

@@ -11,15 +11,16 @@ BMX::BMX(QWidget *parent)
     setFixedSize(1200, 720);
 
     n_rampas     = 0;
-    segundos     = 0;
+    tiempo       = 90;
     juego_activo = true;
     tecla_der    = false;
     tecla_izq    = false;
 
     sp_hangar = QPixmap(":/sprites_bmx/sprites/hangar.png");
+    sp_final  = QPixmap(":/sprites_bmx/sprites/final.png");
 
     for(int i = 1; i <= 50; i++)
-        agregarram(i * 2000, 380);
+        agregarram(i * 2600, 380);
 
     timer = new QTimer(this);
     connect(timer, &QTimer::timeout, this, &BMX::onTimer);
@@ -38,20 +39,20 @@ BMX::~BMX()
 
 void BMX::onSegundo()
 {
-    if(juego_activo) segundos++;
+    if(!juego_activo) return;
+    tiempo--;
+    if(tiempo <= 0){
+        tiempo       = 0;
+        juego_activo = false;
+        timer->stop();
+        timer_seg->stop();
+        update();
+    }
 }
 
 void BMX::onTimer()
 {
     if(!juego_activo) return;
-
-    if(jug.getX() >= 100000){
-        juego_activo = false;
-        timer->stop();
-        timer_seg->stop();
-        update();
-        return;
-    }
 
     jug.acelerar(tecla_der, tecla_izq);
 
@@ -73,6 +74,13 @@ void BMX::onTimer()
         jug.iniciarTruco();
 
     if(!jug.getVolando()){
+        if(jug.getTrucoCompletado()){
+            tiempo += 1;
+        } else if(jug.getFallo()){
+            tiempo -= 5;
+            if(tiempo < 0) tiempo = 0;
+        }
+        jug.resetFallo();
         jug.cancelarTruco();
         for(int i = 0; i < n_rampas; i++)
             rampas[i]->resetear();
@@ -90,7 +98,6 @@ void BMX::paintEvent(QPaintEvent*)
     for(int i = 0; i < n_rampas; i++)
         rampas[i]->dibujar(painter, jug.getcam_x());
 
-    dibujarMeta(painter);
     jug.pintar(painter);
     dibujarHUD(painter);
 
@@ -148,12 +155,9 @@ void BMX::dibujarHUD(QPainter& painter)
     painter.setPen(QColor(80, 220, 255));
     painter.drawText(20, 30, "PUNTOS: " + QString::number(jug.getPuntaje()));
 
-    painter.setPen(Qt::white);
-    int min = segundos / 60;
-    int seg = segundos % 60;
-    painter.drawText(450, 30, QString("TIEMPO: %1:%2")
-                                  .arg(min, 2, 10, QChar('0'))
-                                  .arg(seg, 2, 10, QChar('0')));
+    QColor colorTiempo = (tiempo <= 10) ? QColor(255, 80, 80) : Qt::white;
+    painter.setPen(colorTiempo);
+    painter.drawText(450, 30, QString("TIEMPO: %1").arg(tiempo));
 
     painter.setPen(QColor(255, 200, 0));
     painter.drawText(900, 30, "NITROS: " + QString::number(jug.getNitros()));
@@ -199,21 +203,6 @@ void BMX::dibujarQTE(QPainter& painter)
     }
 }
 
-void BMX::dibujarMeta(QPainter& painter)
-{
-    float metaX = 100000 - jug.getcam_x();
-    if(metaX > width() || metaX < -200) return;
-
-    painter.setBrush(QColor(255, 215, 0));
-    painter.setPen(Qt::NoPen);
-    painter.drawRect(metaX, 480, 20, 140);
-
-    QFont f("Arial", 10, QFont::Bold);
-    painter.setFont(f);
-    painter.setPen(Qt::black);
-    painter.drawText(metaX - 10, 475, "META");
-}
-
 void BMX::dibujarFin(QPainter& painter)
 {
     painter.fillRect(0, 0, width(), height(), QColor(0, 0, 0, 200));
@@ -222,24 +211,19 @@ void BMX::dibujarFin(QPainter& painter)
     painter.setFont(fBig);
     painter.setPen(QColor(255, 215, 0));
     painter.drawText(QRect(0, 150, width(), 80),
-                     Qt::AlignCenter, "NIVEL COMPLETADO");
+                     Qt::AlignCenter, "GAME OVER");
 
     QFont fMed("Arial", 22, QFont::Bold);
     painter.setFont(fMed);
     painter.setPen(Qt::white);
 
-    int min = segundos / 60;
-    int seg = segundos % 60;
-    int inc = jug.getPuntaje() * 1000 / (segundos + 1);
+    int inc = jug.getPuntaje() * 1000 / 90;
 
     painter.drawText(QRect(0, 270, width(), 50), Qt::AlignCenter,
                      "PUNTOS: " + QString::number(jug.getPuntaje()));
     painter.drawText(QRect(0, 330, width(), 50), Qt::AlignCenter,
-                     QString("TIEMPO: %1:%2")
-                         .arg(min,2,10,QChar('0')).arg(seg,2,10,QChar('0')));
-    painter.drawText(QRect(0, 390, width(), 50), Qt::AlignCenter,
                      "NITROS RESTANTES: " + QString::number(jug.getNitros()));
-    painter.drawText(QRect(0, 450, width(), 50), Qt::AlignCenter,
+    painter.drawText(QRect(0, 390, width(), 50), Qt::AlignCenter,
                      "INCREIBLE: " + QString::number(inc));
 }
 

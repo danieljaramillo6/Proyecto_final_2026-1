@@ -35,6 +35,7 @@ JugadorBMX::JugadorBMX()
     frame_anim       = 0;
     frame_timer      = 0;
     en_rampa_anim    = false;
+    fallo = false;
 
     sp_jugador      = QPixmap(":/sprites_bmx/sprites/jugador.png");
     sp_rampa_jug    = QPixmap(":/sprites_bmx/sprites/jugador_rampa.png");
@@ -44,7 +45,9 @@ JugadorBMX::JugadorBMX()
     sp_penalizacion = QPixmap(":/sprites_bmx/sprites/penalizacion.png");
 }
 
-void JugadorBMX::setEnRampa(bool r) { en_rampa_anim = r; }
+void JugadorBMX::setEnRampa(bool r) {
+    en_rampa_anim = r;
+}
 
 void JugadorBMX::pintar(QPainter& painter)
 {
@@ -73,22 +76,25 @@ void JugadorBMX::pintar(QPainter& painter)
         return;
     }
 
-    int fw = 369, fh = 368;
-    int fx = frame_anim * fw;
-    painter.drawPixmap(draw_x - 30, draw_y - h,
-                       w, h, sp_jugador, fx, 0, fw, fh);
-}
-
-void JugadorBMX::iniciarTruco()
-{
-    if(en_truco){
-
-        return;
+    // Suelo
+    frame_timer++;
+    if(frame_timer >= 6){
+        frame_timer = 0;
+        frame_anim  = (frame_anim + 1) % 4;
     }
-    truco_activo     = QRandomGenerator::global()->bounded(3);
-    indice           = 0;
-    en_truco         = true;
-    truco_completado = false;
+
+    int fw = 369, fh = 368;
+    int fx, fy;
+    if(getSalto() > 10){
+        fx = 0;    // unico frame nitro
+        fy = 368;  // segunda fila
+    } else {
+        fx = frame_anim * fw;
+        fy = 0;
+    }
+
+    painter.drawPixmap(draw_x - 30, draw_y - h,
+                       w, h, sp_jugador, fx, fy, fw, fh);
 }
 
 void JugadorBMX::hacerprueba(Qt::Key tecla)
@@ -111,6 +117,7 @@ void JugadorBMX::hacerprueba(Qt::Key tecla)
         en_truco         = false;
         indice           = 0;
         truco_completado = false;
+        fallo            = true;
         bloquear(60);
     }
 }
@@ -127,8 +134,10 @@ void JugadorBMX::secuencia() {}
 
 void JugadorBMX::cancelarTruco()
 {
-    if(en_truco && !truco_completado)
+    if(en_truco && !truco_completado){
+        fallo = true;
         bloquear(60);
+    }
     en_truco         = false;
     indice           = 0;
     truco_completado = false;
@@ -169,3 +178,14 @@ bool JugadorBMX::getTrucoHecho() const
 {
     return truco_hecho;
 }
+void JugadorBMX::iniciarTruco()
+{
+    if(en_truco) return;
+    truco_activo     = QRandomGenerator::global()->bounded(3);
+    indice           = 0;
+    en_truco         = true;
+    truco_completado = false;
+}
+bool JugadorBMX::getTrucoCompletado() const { return truco_completado; }
+bool JugadorBMX::getFallo()        const { return fallo;            }
+void JugadorBMX::resetFallo()            { fallo = false;           }

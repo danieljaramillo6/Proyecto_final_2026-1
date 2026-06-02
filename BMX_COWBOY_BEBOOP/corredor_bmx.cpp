@@ -3,11 +3,11 @@
 Corredor_bmx::Corredor_bmx() {
     x          = 30;
     y          = 560;
-    vel        = 1.0;
-    velmax     = 10;
+    vel        = 2.0;
+    velmax     = 16;
     vel_y      = 0;
     gravedad   = 0.2;
-    salto      = 10;
+    salto      = 8;
     piso       = 560;
     cam_x      = 0;
     volando    = false;
