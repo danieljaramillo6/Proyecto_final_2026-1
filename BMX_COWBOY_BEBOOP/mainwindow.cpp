@@ -8,6 +8,7 @@ MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
+    fondo=QPixmap(":/sprites/fondo.png");
     ui->setupUi(this);
 }
 
@@ -44,4 +45,9 @@ void MainWindow::on_pushButton_2_clicked()
         b->close();
         this->show();
     });
+}
+
+void MainWindow::paintEvent(QPaintEvent* event){
+    QPainter painter(this);
+    painter.drawPixmap(0, 0, width(), height(), fondo);
 }
