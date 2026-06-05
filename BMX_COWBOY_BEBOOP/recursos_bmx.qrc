@@ -10,7 +10,5 @@
         <file>sprites/truco3.png</file>
         <file>sprites/final.png</file>
     </qresource>
-    <qresource prefix="/musica">
-        <file>sprites/The Spike Cry.mp3</file>
-    </qresource>
+    <qresource prefix="/musica"/>
 </RCC>

@@ -5,6 +5,11 @@
 #include <QTimer>
 #include <QPainter>
 #include <QPixmap>
+#include <QFile>
+#include <QTextStream>
+#include <QVector>
+#include <QMediaPlayer>
+#include <QAudioOutput>
 #include "jugadorbmx.h"
 #include "rampa_bmx.h"
 
@@ -29,21 +34,27 @@ public:
     void dibujarHUD(QPainter& painter);
     void dibujarQTE(QPainter& painter);
     void dibujarFin(QPainter& painter);
+    void guardarPuntaje();
+    void cargarPuntajes();
 private slots:
     void on_pushButton_clicked();
+    void on_pushButton_2_clicked();
     void onTimer();
     void onSegundo();
 private:
-    Rampa_bmx* rampas[50];
-    QTimer*    timer;
-    QTimer*    timer_seg;
-    JugadorBMX jug;
-    QPixmap    sp_hangar;
-    QPixmap    sp_final;
+    Rampa_bmx*   rampas[80];
+    QTimer*      timer;
+    QTimer*      timer_seg;
+    JugadorBMX   jug;
+    QPixmap      sp_hangar;
+    QPixmap      sp_final;
+    QMediaPlayer* musica;
+    QAudioOutput* musica_;
+    QVector<int> mejores_puntajes;
     bool  tecla_izq;
     bool  tecla_der;
     short n_rampas;
-    int   tiempo;
+    float   tiempo;
     bool  juego_activo;
     Ui::BMX *ui;
 };

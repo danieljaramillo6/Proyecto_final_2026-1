@@ -2,6 +2,9 @@
 #include "ui_bmx.h"
 #include <QKeyEvent>
 #include <QPainter>
+#include <QFile>
+#include <QTextStream>
+#include <algorithm>
 
 BMX::BMX(QWidget *parent)
     : QWidget(parent)
@@ -19,7 +22,9 @@ BMX::BMX(QWidget *parent)
     sp_hangar = QPixmap(":/sprites_bmx/sprites/hangar.png");
     sp_final  = QPixmap(":/sprites_bmx/sprites/final.png");
 
-    for(int i = 1; i <= 50; i++)
+    cargarPuntajes();
+
+    for(int i = 1; i <= 80; i++)
         agregarram(i * 2600, 380);
 
     timer = new QTimer(this);
@@ -29,6 +34,14 @@ BMX::BMX(QWidget *parent)
     timer_seg = new QTimer(this);
     connect(timer_seg, &QTimer::timeout, this, &BMX::onSegundo);
     timer_seg->start(1000);
+
+    musica  = new QMediaPlayer(this);
+    musica_ = new QAudioOutput(this);
+    musica->setAudioOutput(musica_);
+    musica->setSource(QUrl("qrc:/audio/The Spike Cry.mp3"));
+    musica->setLoops(QMediaPlayer::Infinite);
+    musica_->setVolume(0.5f);
+    musica->play();
 }
 
 BMX::~BMX()
@@ -46,6 +59,7 @@ void BMX::onSegundo()
         juego_activo = false;
         timer->stop();
         timer_seg->stop();
+        guardarPuntaje();
         update();
     }
 }
@@ -75,7 +89,7 @@ void BMX::onTimer()
 
     if(!jug.getVolando()){
         if(jug.getTrucoCompletado()){
-            tiempo += 1;
+            tiempo += 0.5;
         } else if(jug.getFallo()){
             tiempo -= 5;
             if(tiempo < 0) tiempo = 0;
@@ -131,6 +145,37 @@ void BMX::agregarram(float x, float y)
 {
     if(n_rampas >= 50) return;
     rampas[n_rampas++] = new Rampa_bmx(x, y);
+}
+
+void BMX::guardarPuntaje()
+{
+    mejores_puntajes.append(jug.getPuntaje());
+    std::sort(mejores_puntajes.begin(), mejores_puntajes.end(), std::greater<int>());
+    if(mejores_puntajes.size() > 10)
+        mejores_puntajes.resize(10);
+
+    QFile archivo("puntajes.txt");
+    if(archivo.open(QIODevice::WriteOnly | QIODevice::Text)){
+        QTextStream out(&archivo);
+        for(int p : mejores_puntajes)
+            out << p << "\n";
+        archivo.close();
+    }
+}
+
+void BMX::cargarPuntajes()
+{
+    mejores_puntajes.clear();
+    QFile archivo("puntajes.txt");
+    if(archivo.open(QIODevice::ReadOnly | QIODevice::Text)){
+        QTextStream in(&archivo);
+        while(!in.atEnd()){
+            QString linea = in.readLine();
+            if(!linea.isEmpty())
+                mejores_puntajes.append(linea.toInt());
+        }
+        archivo.close();
+    }
 }
 
 void BMX::dibujarPista(QPainter& painter)
@@ -210,24 +255,42 @@ void BMX::dibujarFin(QPainter& painter)
     QFont fBig("Arial", 36, QFont::Bold);
     painter.setFont(fBig);
     painter.setPen(QColor(255, 215, 0));
-    painter.drawText(QRect(0, 150, width(), 80),
+    painter.drawText(QRect(0, 50, width(), 80),
                      Qt::AlignCenter, "GAME OVER");
 
-    QFont fMed("Arial", 22, QFont::Bold);
+    QFont fMed("Arial", 18, QFont::Bold);
     painter.setFont(fMed);
     painter.setPen(Qt::white);
 
-    int inc = jug.getPuntaje() * 1000 / 90;
-
-    painter.drawText(QRect(0, 270, width(), 50), Qt::AlignCenter,
+    painter.drawText(QRect(0, 140, width(), 40), Qt::AlignCenter,
                      "PUNTOS: " + QString::number(jug.getPuntaje()));
-    painter.drawText(QRect(0, 330, width(), 50), Qt::AlignCenter,
+    painter.drawText(QRect(0, 185, width(), 40), Qt::AlignCenter,
                      "NITROS RESTANTES: " + QString::number(jug.getNitros()));
-    painter.drawText(QRect(0, 390, width(), 50), Qt::AlignCenter,
-                     "INCREIBLE: " + QString::number(inc));
+
+    painter.setPen(QColor(255, 215, 0));
+    QFont fTop("Arial", 16, QFont::Bold);
+    painter.setFont(fTop);
+    painter.drawText(QRect(0, 240, width(), 35), Qt::AlignCenter, "TOP 10");
+
+    painter.setPen(Qt::white);
+    QFont fLista("Arial", 14);
+    painter.setFont(fLista);
+    for(int i = 0; i < mejores_puntajes.size(); i++){
+        QString linea = QString("%1. %2 pts").arg(i+1).arg(mejores_puntajes[i]);
+        painter.drawText(QRect(0, 280 + i * 30, width(), 28),
+                         Qt::AlignCenter, linea);
+    }
 }
 
 void BMX::on_pushButton_clicked()
 {
+    musica->stop();
     emit volver();
+}
+void BMX::on_pushButton_2_clicked()
+{
+    musica->stop();
+    BMX* nuevo = new BMX();
+    nuevo->show();
+    this->close();
 }
