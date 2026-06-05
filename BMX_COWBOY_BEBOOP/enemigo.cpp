@@ -13,6 +13,8 @@ Enemigo::Enemigo() : Corredor() {
 }
 
 Enemigo::Enemigo(float x, float y, int dificultad) : Corredor() {
+    sprite=QPixmap(":/sprites/fayesheet.png");
+    sprite_caido=QPixmap(":/sprites/fayecaido.png");
     this->x   = x;
     this->y   = y;
     estado_actual = 0;

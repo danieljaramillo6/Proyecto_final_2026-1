@@ -51,9 +51,8 @@ void MainWindow::on_pushButton_2_clicked()
 void MainWindow::paintEvent(QPaintEvent* event){
     QPainter painter(this);
     painter.drawPixmap(0, 0, width(), height(), fondo);
-
+}
 void MainWindow::on_pushButton_3_clicked()
 {
     QApplication::quit();
-65d68c31e294a89b598fcd8e270393ac7894d624
 }

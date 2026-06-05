@@ -182,7 +182,7 @@ void Carrera::paintEvent(QPaintEvent *event){
 }
 
 void Carrera::agregarobs(short tipo,float x,float y){
-    if (n_obstaculos>=200)return;//100 es el numero de obstaculos que voy a añadir
+    if (n_obstaculos>=142)return;//100 es el numero de obstaculos que voy a añadir
     switch(tipo){
     case 1:
         obstaculos[n_obstaculos++]=new Barrera(x,y);
