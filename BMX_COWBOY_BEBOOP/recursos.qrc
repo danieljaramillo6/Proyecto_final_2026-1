@@ -17,6 +17,10 @@
         <file>audio/crash.mp3</file>
         <file>audio/musica.mp3</file>
         <file>audio/nitro.mp3</file>
+<<<<<<< HEAD
         <file>audio/The Spike Cry.mp3</file>
+=======
+        <file>sprites/fondo.png</file>
+>>>>>>> 50a5825f8a8d670d6b1d4abdbb8a9600fb629bac
     </qresource>
 </RCC>
