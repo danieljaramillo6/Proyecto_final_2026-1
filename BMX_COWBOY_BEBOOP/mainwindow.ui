@@ -17,11 +17,28 @@
    <widget class="QPushButton" name="pushButton">
     <property name="geometry">
      <rect>
-      <x>280</x>
-      <y>220</y>
+      <x>490</x>
+      <y>130</y>
       <width>141</width>
       <height>51</height>
      </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #ff0004;
+    color: white;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 18px;
+}
+
+QPushButton:hover {
+    background-color: #2667CC;
+}
+
+QPushButton:pressed {
+    background-color: #1A4F99;
+}</string>
     </property>
     <property name="text">
      <string>CARRERAS</string>
@@ -30,11 +47,28 @@
    <widget class="QPushButton" name="pushButton_2">
     <property name="geometry">
      <rect>
-      <x>280</x>
-      <y>280</y>
+      <x>490</x>
+      <y>190</y>
       <width>141</width>
       <height>51</height>
      </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #ff0004;
+    color: white;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 18px;
+}
+
+QPushButton:hover {
+    background-color: #2667CC;
+}
+
+QPushButton:pressed {
+    background-color: #1A4F99;
+}</string>
     </property>
     <property name="text">
      <string>ACROBACIAS</string>
