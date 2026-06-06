@@ -8,6 +8,8 @@ class Barrera : public Obstaculo
 public:
     Barrera();
     Barrera(float x,float y);
+    Barrera(const Barrera& otro);
+    Barrera& operator=(const Barrera& otro);
     void dibujar(QPainter& painter,float cam_x);
     short colisiona(float px,float py,float pz,int pancho,int palto);
 

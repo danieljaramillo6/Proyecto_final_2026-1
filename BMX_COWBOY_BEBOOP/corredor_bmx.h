@@ -21,6 +21,8 @@ private:
 
 public:
     Corredor_bmx();
+    Corredor_bmx(const Corredor_bmx& otro);
+    Corredor_bmx& operator=(const Corredor_bmx& otro);
     void mover();
     virtual void pintar(QPainter& painter);
     void caer();

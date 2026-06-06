@@ -12,6 +12,8 @@ private:
 public:
     Rampa();
     Rampa(float x,float y);
+    Rampa(const Rampa& otro);
+    Rampa& operator=(const Rampa& otro);
     bool arriba_rampa(float px,float py,float pancho,float palto);
     void actz(Corredor &corredor);
     void dibujar(QPainter &painter,float camX);

@@ -7,6 +7,13 @@ Bache::Bache(float x, float y):Obstaculo(x,y,50,50){
         qDebug() << "no cargo la imagen";
     }
 }
+Bache::Bache(const Bache& otro) : Obstaculo(otro) {}
+
+Bache& Bache::operator=(const Bache& otro) {
+    if(this == &otro) return *this;
+    Obstaculo::operator=(otro);   // delega a la base
+    return *this;
+}
 void Bache::dibujar(QPainter& painter,float cam_x){
     if(vivo){
         painter.setBrush(Qt::yellow);

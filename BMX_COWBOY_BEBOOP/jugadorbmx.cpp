@@ -45,6 +45,50 @@ JugadorBMX::JugadorBMX()
     sp_penalizacion = QPixmap(":/sprites_bmx/sprites/penalizacion.png");
 }
 
+JugadorBMX::JugadorBMX(const JugadorBMX& otro) : Corredor_bmx(otro) {
+    for(int i = 0; i < 3; i++) catalogo[i] = otro.catalogo[i];
+    indice           = otro.indice;
+    truco_activo     = otro.truco_activo;
+    en_truco         = otro.en_truco;
+    truco_completado = otro.truco_completado;
+    truco_hecho      = otro.truco_hecho;
+    fallo            = otro.fallo;
+    n_nitros         = otro.n_nitros;
+    puntaje          = otro.puntaje;
+    sp_jugador       = otro.sp_jugador;
+    sp_rampa_jug     = otro.sp_rampa_jug;
+    sp_truco1        = otro.sp_truco1;
+    sp_truco2        = otro.sp_truco2;
+    sp_truco3        = otro.sp_truco3;
+    sp_penalizacion  = otro.sp_penalizacion;
+    frame_anim       = otro.frame_anim;
+    frame_timer      = otro.frame_timer;
+    en_rampa_anim    = otro.en_rampa_anim;
+}
+
+JugadorBMX& JugadorBMX::operator=(const JugadorBMX& otro) {
+    if(this == &otro) return *this;
+    Corredor_bmx::operator=(otro);
+    for(int i = 0; i < 3; i++) catalogo[i] = otro.catalogo[i];
+    indice           = otro.indice;
+    truco_activo     = otro.truco_activo;
+    en_truco         = otro.en_truco;
+    truco_completado = otro.truco_completado;
+    truco_hecho      = otro.truco_hecho;
+    fallo            = otro.fallo;
+    n_nitros         = otro.n_nitros;
+    puntaje          = otro.puntaje;
+    sp_jugador       = otro.sp_jugador;
+    sp_rampa_jug     = otro.sp_rampa_jug;
+    sp_truco1        = otro.sp_truco1;
+    sp_truco2        = otro.sp_truco2;
+    sp_truco3        = otro.sp_truco3;
+    sp_penalizacion  = otro.sp_penalizacion;
+    frame_anim       = otro.frame_anim;
+    frame_timer      = otro.frame_timer;
+    en_rampa_anim    = otro.en_rampa_anim;
+    return *this;
+}
 void JugadorBMX::setEnRampa(bool r) {
     en_rampa_anim = r;
 }

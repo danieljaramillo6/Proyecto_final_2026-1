@@ -9,7 +9,13 @@ Aceite::Aceite(float x, float y):Obstaculo(x,y,50,50){
     }
 
 }
+Aceite::Aceite(const Aceite& otro) : Obstaculo(otro) {}
 
+Aceite& Aceite::operator=(const Aceite& otro) {
+    if(this == &otro) return *this;
+    Obstaculo::operator=(otro);   // delega a la base
+    return *this;
+}
 void Aceite::dibujar(QPainter& painter,float cam_x){
     if(vivo){
         painter.setBrush(Qt::blue);

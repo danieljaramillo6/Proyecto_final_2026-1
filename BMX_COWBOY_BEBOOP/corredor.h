@@ -31,6 +31,9 @@ protected:
     short victorias;
 public:
     Corredor();
+    Corredor(const Corredor& otro);
+    Corredor& operator=(const Corredor& otro);
+
     void cambiarcarril(bool up,bool dw);
     void acelerar(bool der,bool iz);
     void intobj(short act,float x_);

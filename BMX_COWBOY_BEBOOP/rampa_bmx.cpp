@@ -10,6 +10,20 @@ Rampa_bmx::Rampa_bmx(float x, float y){
     usada    = false;
     sp_rampa = QPixmap(":/sprites_bmx/sprites/rampa_bmx.png");
 }
+Rampa_bmx::Rampa_bmx(const Rampa_bmx& otro)
+    : x(otro.x), y(otro.y), ancho(otro.ancho),
+    alto(otro.alto), usada(otro.usada), sp_rampa(otro.sp_rampa) {}
+
+Rampa_bmx& Rampa_bmx::operator=(const Rampa_bmx& otro) {
+    if(this == &otro) return *this;
+    x        = otro.x;
+    y        = otro.y;
+    ancho    = otro.ancho;
+    alto     = otro.alto;
+    usada    = otro.usada;
+    sp_rampa = otro.sp_rampa;
+    return *this;
+}
 
 bool Rampa_bmx::arriba_rampa(float px, float py, float pancho, float palto){
     if(px + pancho > x && px < x + ancho && py + palto > y && py < y + alto){

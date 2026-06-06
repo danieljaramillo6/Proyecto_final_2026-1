@@ -7,6 +7,13 @@ Acantilado::Acantilado(float x, float y):Obstaculo(x,y,50,50){
         qDebug() << "no cargo la imagen";
     }
 }
+Acantilado::Acantilado(const Acantilado& otro) : Obstaculo(otro) {}
+
+Acantilado& Acantilado::operator=(const Acantilado& otro) {
+    if(this == &otro) return *this;
+    Obstaculo::operator=(otro);   // delega a la base
+    return *this;
+}
 void Acantilado::dibujar(QPainter& painter,float cam_x){
     if(vivo){
 

@@ -10,6 +10,20 @@ Rampa::Rampa(float x, float y){
     sprite=QPixmap(":/sprites/rampa.png");
 }
 
+Rampa::Rampa(const Rampa& otro)
+    : x(otro.x), y(otro.y), alto(otro.alto),
+    ancho(otro.ancho), sprite(otro.sprite) {}
+
+Rampa& Rampa::operator=(const Rampa& otro) {
+    if(this == &otro) return *this;
+    x      = otro.x;
+    y      = otro.y;
+    alto   = otro.alto;
+    ancho  = otro.ancho;
+    sprite = otro.sprite;
+    return *this;
+}
+
 bool Rampa::arriba_rampa(float px,float py, float pancho,float palto){
     if (px + pancho > x && px < x + ancho && py + palto > y && py < y + alto ){
         return true;

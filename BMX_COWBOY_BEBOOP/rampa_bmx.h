@@ -13,6 +13,8 @@ private:
 public:
     Rampa_bmx();
     Rampa_bmx(float x, float y);
+    Rampa_bmx(const Rampa_bmx& otro);
+    Rampa_bmx& operator=(const Rampa_bmx& otro);
     bool arriba_rampa(float px, float py, float pancho, float palto);
     void actz(Corredor_bmx& corredor);
     void dibujar(QPainter& painter, float cam_x);

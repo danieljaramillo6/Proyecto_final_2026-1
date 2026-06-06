@@ -13,6 +13,8 @@ protected:
 public:
     Obstaculo();
     Obstaculo(float x, float y, int ancho, int alto, bool vivo = true);
+    Obstaculo(const Obstaculo& otro);
+    Obstaculo& operator=(const Obstaculo& otro);
     bool estavivo();
     void matar();
     void revivir();

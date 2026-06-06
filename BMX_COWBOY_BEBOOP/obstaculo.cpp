@@ -2,7 +2,20 @@
 
 Obstaculo::Obstaculo() {}
 Obstaculo::Obstaculo(float x, float y, int ancho, int alto, bool vivo ): x(x), y(y), ancho(ancho), alto(alto), vivo(vivo) {}
+Obstaculo::Obstaculo(const Obstaculo& otro)
+    : x(otro.x), y(otro.y), ancho(otro.ancho),
+    alto(otro.alto), vivo(otro.vivo), sprite(otro.sprite) {}
 
+Obstaculo& Obstaculo::operator=(const Obstaculo& otro) {
+    if(this == &otro) return *this;
+    x      = otro.x;
+    y      = otro.y;
+    ancho  = otro.ancho;
+    alto   = otro.alto;
+    vivo   = otro.vivo;
+    sprite = otro.sprite;
+    return *this;
+}
 bool Obstaculo::estavivo(){
     return vivo;
 }

@@ -8,6 +8,13 @@ Barrera::Barrera(float x, float y):Obstaculo(x,y,50,50){
     }
 }
 
+Barrera::Barrera(const Barrera& otro) : Obstaculo(otro) {}
+
+Barrera& Barrera::operator=(const Barrera& otro) {
+    if(this == &otro) return *this;
+    Obstaculo::operator=(otro);   // delega a la base
+    return *this;
+}
 void Barrera::dibujar(QPainter& painter,float cam_x){
     if(vivo){
 

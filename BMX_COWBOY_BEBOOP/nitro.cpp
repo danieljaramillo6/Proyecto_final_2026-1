@@ -7,7 +7,13 @@ Nitro::Nitro(float x, float y):Obstaculo(x,y,50,50){
         qDebug() << "no cargo la imagen";
     }
 }
+Nitro::Nitro(const Nitro& otro) : Obstaculo(otro) {}
 
+Nitro& Nitro::operator=(const Nitro& otro) {
+    if(this == &otro) return *this;
+    Obstaculo::operator=(otro);   // delega a la base
+    return *this;
+}
 void Nitro::dibujar(QPainter& painter,float cam_x){
     if(vivo){
         painter.setBrush(Qt::darkBlue);

@@ -14,6 +14,28 @@ Corredor_bmx::Corredor_bmx() {
     imprimible = true;
     f_bloq     = 0;
 }
+Corredor_bmx::Corredor_bmx(const Corredor_bmx& otro)
+    : x(otro.x), y(otro.y), vel(otro.vel), velmax(otro.velmax),
+    vel_y(otro.vel_y), gravedad(otro.gravedad), salto(otro.salto),
+    volando(otro.volando), cam_x(otro.cam_x),
+    imprimible(otro.imprimible), f_bloq(otro.f_bloq), piso(otro.piso) {}
+
+Corredor_bmx& Corredor_bmx::operator=(const Corredor_bmx& otro) {
+    if(this == &otro) return *this;
+    x          = otro.x;
+    y          = otro.y;
+    vel        = otro.vel;
+    velmax     = otro.velmax;
+    vel_y      = otro.vel_y;
+    gravedad   = otro.gravedad;
+    salto      = otro.salto;
+    volando    = otro.volando;
+    cam_x      = otro.cam_x;
+    imprimible = otro.imprimible;
+    f_bloq     = otro.f_bloq;
+    piso       = otro.piso;
+    return *this;
+}
 
 void Corredor_bmx::mover(){
     if(f_bloq > 0){

@@ -30,6 +30,8 @@ private:
 
 public:
     JugadorBMX();
+    JugadorBMX(const JugadorBMX& otro);
+    JugadorBMX& operator=(const JugadorBMX& otro);
 
     void pintar(QPainter& painter) override;
     void setEnRampa(bool r);

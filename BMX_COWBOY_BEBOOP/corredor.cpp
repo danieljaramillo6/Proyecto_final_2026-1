@@ -29,6 +29,45 @@ Corredor::Corredor() {
     termino=false;
     victorias=0;
 }
+Corredor::Corredor(const Corredor& otro)
+    : cam_x(otro.cam_x), x(otro.x), y(otro.y), z(otro.z),
+    vel(otro.vel), velmax(otro.velmax), nitro(otro.nitro),
+    cambiando_carril(otro.cambiando_carril), f_bloq(otro.f_bloq),
+    f_nitro(otro.f_nitro), imprimible(otro.imprimible),
+    volando(otro.volando), vel_z(otro.vel_z), act_nitro(otro.act_nitro),
+    caido(otro.caido), acelerando(otro.acelerando),
+    n_sprite(otro.n_sprite), frame(otro.frame),
+    sprite(otro.sprite), sprite_caido(otro.sprite_caido),
+    termino(otro.termino), primero(otro.primero),
+    victorias(otro.victorias) {}
+
+Corredor& Corredor::operator=(const Corredor& otro) {
+    if(this == &otro) return *this;
+    cam_x            = otro.cam_x;
+    x                = otro.x;
+    y                = otro.y;
+    z                = otro.z;
+    vel              = otro.vel;
+    velmax           = otro.velmax;
+    nitro            = otro.nitro;
+    cambiando_carril = otro.cambiando_carril;
+    f_bloq           = otro.f_bloq;
+    f_nitro          = otro.f_nitro;
+    imprimible       = otro.imprimible;
+    volando          = otro.volando;
+    vel_z            = otro.vel_z;
+    act_nitro        = otro.act_nitro;
+    caido            = otro.caido;
+    acelerando       = otro.acelerando;
+    n_sprite         = otro.n_sprite;
+    frame            = otro.frame;
+    sprite           = otro.sprite;
+    sprite_caido     = otro.sprite_caido;
+    termino          = otro.termino;
+    primero          = otro.primero;
+    victorias        = otro.victorias;
+    return *this;
+}
 
 void Corredor::cambiarcarril(bool up, bool dw){
     if (termino)return;

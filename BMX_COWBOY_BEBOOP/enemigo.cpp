@@ -47,6 +47,34 @@ Enemigo::Enemigo(float x, float y, int dificultad) : Corredor() {
     f_colision=0;
     vel=5.0;
 }
+Enemigo::Enemigo(const Enemigo& otro) : Corredor(otro) {
+    learning_rate = otro.learning_rate;
+    epsilon       = otro.epsilon;
+    tope_q        = otro.tope_q;
+    estado_actual = otro.estado_actual;
+    accion_actual = otro.accion_actual;
+    f_carril      = otro.f_carril;
+    f_colision    = otro.f_colision;
+    for(int i = 0; i < 16; i++)
+        for(int j = 0; j < 3; j++)
+            q_table[i][j] = otro.q_table[i][j];
+}
+
+Enemigo& Enemigo::operator=(const Enemigo& otro) {
+    if(this == &otro) return *this;
+    Corredor::operator=(otro);
+    learning_rate = otro.learning_rate;
+    epsilon       = otro.epsilon;
+    tope_q        = otro.tope_q;
+    estado_actual = otro.estado_actual;
+    accion_actual = otro.accion_actual;
+    f_carril      = otro.f_carril;
+    f_colision    = otro.f_colision;
+    for(int i = 0; i < 16; i++)
+        for(int j = 0; j < 3; j++)
+            q_table[i][j] = otro.q_table[i][j];
+    return *this;
+}
 
 Enemigo::EstadoVision Enemigo::verAdelante(Obstaculo** obstaculos, int n_obs){
     EstadoVision vision;

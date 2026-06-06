@@ -26,6 +26,8 @@ private:
 public:
     Enemigo();
     Enemigo(float x, float y, int dificultad);
+    Enemigo(const Enemigo& otro);
+    Enemigo& operator=(const Enemigo& otro);
     void actualizar(short colision, Obstaculo** obstaculos, int n_obs);
     void aprender(short colision);
     int getAncho() const { return 160; }
